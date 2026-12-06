@@ -1,0 +1,7 @@
+baseURL: http://localhost
+projectName: EcoDrive
+scenarios:
+  - name: Consulter le Drive
+    path: ./frontend/scenarios/consult_index.cjs
+containers:
+  - ecodrive-static_hosting-1
