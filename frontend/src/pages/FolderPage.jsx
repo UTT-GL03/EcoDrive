@@ -11,7 +11,7 @@ function FolderPage() {
     fetch('http://localhost:5984/ecodrive/_all_docs?include_docs=true')
       .then(x=>x.json())
       .then(data=>{
-        const files = data.rows.flatMap(r => r.doc.files || [r.doc])
+        const files = data.rows.flatMap(r => r.doc.elements || r.doc.files || [r.doc])
         setFiles(
           Object.values(
             files.filter(f => folderName(f.path) === name)
