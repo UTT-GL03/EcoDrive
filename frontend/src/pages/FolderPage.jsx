@@ -8,12 +8,13 @@ function FolderPage() {
   const [files, setFiles] = useState([])
 
   useEffect(() => {
-    fetch('/sample_data.json')
+    fetch('http://localhost:5984/ecodrive/_all_docs?include_docs=true')
       .then(x=>x.json())
       .then(data=>{
+        const files = data.rows.flatMap(r => r.doc.files || [r.doc])
         setFiles(
           Object.values(
-            data.files.filter(f => folderName(f.path) === name)
+            files.filter(f => folderName(f.path) === name)
           ),
         )    
       })

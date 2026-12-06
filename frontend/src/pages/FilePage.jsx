@@ -7,12 +7,13 @@ function FilePage() {
   const [file, setFile] = useState([])
 
  useEffect(() => {
-    fetch('/sample_data.json')
+    fetch('http://localhost:5984/ecodrive/_all_docs?include_docs=true')
       .then(x=>x.json())
       .then(data=>{
+        const files = data.rows.flatMap(r => r.doc.files || [r.doc])
         setFile(
           Object.values(
-           data.files.find(f => f.filename === filename)
+           files.find(f => f.filename === filename)
           ),
         )    
       })

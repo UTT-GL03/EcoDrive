@@ -5,3 +5,4 @@ scenarios:
     path: ./frontend/scenarios/consult_index.cjs
 containers:
   - ecodrive-static_hosting-1
+  - ecodrive-backend-1

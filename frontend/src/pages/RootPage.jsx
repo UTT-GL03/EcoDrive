@@ -6,12 +6,13 @@ function RootPage() {
   const [folders, setFolders] = useState([])
 
   useEffect(() => {
-    fetch('/sample_data.json')
+    fetch('http://localhost:5984/ecodrive/_all_docs?include_docs=true')
       .then(x=>x.json())
       .then(data=>{
+        const files = data.rows.flatMap(r => r.doc.files || [r.doc])
         setFolders(
           Object.values(
-            [...new Set(data.files.map(f => f.path))]
+            [...new Set(files.map(f => f.path))]
           ),
         )    
       })
