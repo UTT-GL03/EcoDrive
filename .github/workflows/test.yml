@@ -83,7 +83,7 @@ jobs:
       - name: Install GreenFrame CLI
         run: |
           wget https://github.com/benel/greenframe-cli/archive/refs/heads/post-app.zip
-          unzip post-app.zip
+          unzip -o post-app.zip
           cd greenframe-cli-post-app
           npm install -g corepack
           yarn
