@@ -1,0 +1,64 @@
+{
+  "docs": [
+{{#repeat min=10 max=15}}
+    {
+      "created": "{{date '2024-10-07' '2026-10-12' 'YYYY-MM-DD hh:mm:ss'}}",
+      "type": "folder",
+      "filename": "Folder_{{int 1 9}}",
+      "parent": "/"
+    }
+{{/repeat}},
+{{#repeat min=20 max=40}}
+    {
+      "created": "{{date '2024-10-07' '2026-10-12' 'YYYY-MM-DD hh:mm:ss'}}",
+      "type": "{{random "image/png" "text/plain" "application/pdf" "audio/wav" "application/zip"}}",
+      "filename": "{{city}}_{{company}}",
+      "parent": "/",
+      "size": "{{float 0 20 round=0.1}}GB"
+    }
+{{/repeat}},
+{{#repeat min=20 max=40}}
+    {
+      "created": "{{date '2024-10-07' '2026-10-12' 'YYYY-MM-DD hh:mm:ss'}}",
+      "type": "folder",
+      "filename": "Folder_{{int 1 9}}",
+      "parent": "/Folder_{{int 1 9}}/"
+    }
+{{/repeat}},
+{{#repeat min=50 max=80}}
+    {
+      "created": "{{date '2024-10-07' '2026-10-12' 'YYYY-MM-DD hh:mm:ss'}}",
+      "type": "{{random "image/png" "text/plain" "application/pdf" "audio/wav" "application/zip"}}",
+      "filename": "{{city}}_{{company}}",
+      "parent": "/Folder_{{int 1 9}}/",
+      "size": "{{float 0 20 round=0.1}}GB"
+    }
+{{/repeat}},
+{{#repeat min=20 max=40}}
+    {
+      "created": "{{date '2024-10-07' '2026-10-12' 'YYYY-MM-DD hh:mm:ss'}}",
+      "type": "folder",
+      "filename": "Folder_{{int 1 9}}",
+      "parent": "/Folder_{{int 1 9}}/Folder_{{int 1 9}}/"
+    }
+{{/repeat}},
+{{#repeat min=50 max=80}}
+    {
+      "created": "{{date '2024-10-07' '2026-10-12' 'YYYY-MM-DD hh:mm:ss'}}",
+      "type": "{{random "image/png" "text/plain" "application/pdf" "audio/wav" "application/zip"}}",
+      "filename": "{{city}}_{{company}}",
+      "parent": "/Folder_{{int 1 9}}/Folder_{{int 1 9}}/",
+      "size": "{{float 0 20 round=0.1}}GB"
+    }
+{{/repeat}},
+{{#repeat min=50 max=80}}
+    {
+      "created": "{{date '2024-10-07' '2026-10-12' 'YYYY-MM-DD hh:mm:ss'}}",
+      "type": "{{random "image/png" "text/plain" "application/pdf" "audio/wav" "application/zip"}}",
+      "filename": "{{city}}_{{company}}",
+      "parent": "/Folder_{{int 1 9}}/Folder_{{int 1 9}}/Folder_{{int 1 9}}/",
+      "size": "{{float 0 20 round=0.1}}GB"
+    }
+{{/repeat}}
+  ]
+}

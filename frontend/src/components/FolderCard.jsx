@@ -2,11 +2,13 @@ import { Link } from 'react-router-dom'
 import { folderName } from '../utils'
 
 function FolderCard({ path }) {
+  const cleanPath = path.replace(/^\/|\/$/g, '')
+  const label = cleanPath.split('/').pop()
   return (
-    <Link to={`/folder/${folderName(path)}`} className="plain-link">
+    <Link to={`/folder/${cleanPath}`} className="plain-link">
       <article className="folder">
         <div className="icon">📁</div>
-        <p>{folderName(path)}</p>
+        <p>{label}</p>
       </article>
     </Link>
   )

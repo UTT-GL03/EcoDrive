@@ -14,8 +14,8 @@ function App() {
       <main className="container">
         <Routes>
           <Route path="/" element={<RootPage />} />
-          <Route path="/folder/:folderName" element={<FolderPage />} />
-          <Route path="/file/:filename" element={<FilePage />} />
+          <Route path="/folder/*" element={<FolderPage />} />
+          <Route path="/file/*" element={<FilePage />} />
         </Routes>
       </main>
     </BrowserRouter>

@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
 import FolderCard from '../components/FolderCard'
+import FileCard from '../components/FileCard'
 
 function RootPage() {
 
-  const [folders, setFolders] = useState([])
+  const [items, setItems] = useState([])
   const [nextBookmark, setNextBookmark] = useState()
   const [requestedBookmark, setRequestedBookmark] = useState()
   const [hasMore, setHasMore] = useState(true)
@@ -13,15 +14,18 @@ function RootPage() {
         method: 'POST',
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          selector: { created: { "$gt": null } },
+          selector: { parent: "/", created: { "$gt": null } },
           sort: [{ created: "desc" }],
-          fields: [ "_id", "created", "type", "filename", "path", "size"],
+          fields: [ "_id", "created", "type", "filename", "parent", "size"],
           bookmark: requestedBookmark,
           limit: 24
         })
     }).then(x=>x.json())
       .then(data=>{
-        setFolders(prev => [...new Set([...prev, ...data.docs.map(f => f.path)])])
+        setItems(prev => {
+          const seen = new Set(prev.filter(d => d.type === 'folder').map(d => d.filename))
+          return [...prev, ...data.docs.filter(d => d.type !== 'folder' || (!seen.has(d.filename) && seen.add(d.filename)))]
+        })
         setNextBookmark(data.bookmark)
         setHasMore(data.docs.length === 24)
       })
@@ -32,7 +36,11 @@ function RootPage() {
       <input type="search" placeholder="Chercher un document..." />
       <h2>Racine</h2>
       <div className="files">
-        {folders.map(path => <FolderCard key={path} path={path} />)}
+        {items.map((doc, i) =>
+          doc.type === 'folder'
+            ? <FolderCard key={doc._id || i} path={`/${doc.filename}/`} />
+            : <FileCard {...doc} key={doc._id || i} />
+        )}
       </div>
       {hasMore && (
         <button type="submit" onClick={ () => setRequestedBookmark(nextBookmark) }>
