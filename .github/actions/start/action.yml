@@ -18,12 +18,6 @@ runs:
       uses: docker://benel/wait-for-response:1
       with:
         args: http://localhost/ 200 30000 500
-    - name: Debug frontend
-      if: failure()
-      run: |
-        docker compose ps
-        docker compose logs static_hosting
-      shell: bash
     - name: Get samples
       uses: actions/download-artifact@v4
       with:
