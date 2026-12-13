@@ -15,7 +15,14 @@ runs:
         docker compose up --detach
       shell: bash
     - name: Wait for frontend
-      run: until curl -sf http://localhost/ > /dev/null; do sleep 0.5; done
+      uses: docker://benel/wait-for-response:1
+      with:
+        args: http://localhost/ 200 30000 500
+    - name: Debug frontend
+      if: failure()
+      run: |
+        docker compose ps
+        docker compose logs static_hosting
       shell: bash
     - name: Get samples
       uses: actions/download-artifact@v4
@@ -26,5 +33,6 @@ runs:
         curl -X POST http://localhost:5984/ecodrive/_bulk_docs -H "Content-Type: application/json" -d @sample_data.json
       shell: bash
     - name: Wait for backend
-      run: until curl -sf http://localhost:5984/ecodrive/_all_docs?limit=10 > /dev/null; do sleep 0.5; done
-      shell: bash
+      uses: docker://benel/wait-for-response:1
+      with:
+        args: http://localhost:5984/ecodrive/_all_docs?limit=10 200 30000 500
