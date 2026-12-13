@@ -16,7 +16,7 @@
       type: click
       element: article > a
       pageChange: true
-      waitForSelector: .files
+      waitForSelector: article
     - name: Retourner à l'accueil 
       type: click
       element: li > a

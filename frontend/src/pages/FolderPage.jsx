@@ -6,19 +6,31 @@ import { folderName } from '../utils'
 function FolderPage() {
   const { folderName: name } = useParams() 
   const [files, setFiles] = useState([])
+  const [nextBookmark, setNextBookmark] = useState()
+  const [requestedBookmark, setRequestedBookmark] = useState()
+  const [hasMore, setHasMore] = useState(true)
 
   useEffect(() => {
-    fetch('http://localhost:5984/ecodrive/_all_docs?include_docs=true')
-      .then(x=>x.json())
-      .then(data=>{
-        const files = data.rows.flatMap(r => r.doc.elements || r.doc.files || [r.doc])
-        setFiles(
-          Object.values(
-            files.filter(f => folderName(f.path) === name)
-          ),
-        )    
+    fetch('http://localhost:5984/ecodrive/_find', {
+      method: 'POST',
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        selector: {
+          path: `/${name}`,
+          created: { "$gt": null }
+        },
+        sort: [{ created: "desc" }],
+        fields: [ "_id", "created", "type", "filename", "path", "size" ],
+        bookmark: requestedBookmark,
+        limit: 24
       })
-   }, [])
+    }).then(x=>x.json())
+      .then(data=>{
+        setFiles(prev => [...prev, ...data.docs])
+        setNextBookmark(data.bookmark)
+        setHasMore(data.docs.length === 24)
+      })
+   }, [requestedBookmark])
 
 
   return (
@@ -32,6 +44,11 @@ function FolderPage() {
         {files.map((x, i) => 
            <FileCard {...x} key={i} filename={x.filename}  folderName={x.folderName} /> )}
       </div>
+      {hasMore && (
+        <button type="submit" onClick={ () => setRequestedBookmark(nextBookmark) }>
+          Suivant
+        </button>
+      )}
     </>
   )
 }

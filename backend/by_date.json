@@ -1,0 +1,9 @@
+{
+  "index": {
+    "fields": [
+      {"created": "desc"}
+    ]
+  },
+  "name": "by_date",
+  "type": "json"
+}
