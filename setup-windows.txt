@@ -1,0 +1,12 @@
+git clone https://github.com/UTT-GL03/EcoDrive.git
+cd EcoDrive
+"COUCHDB_USER=admin`nCOUCHDB_PASSWORD=password" | Out-File -Encoding ascii .env
+cd frontend
+npm install
+npm run build
+cd ..
+docker compose up --detach
+cmd /c "npx --yes dummy-json sampledata3_files.hbs > sample_data.json"
+curl.exe -X POST http://localhost:5984/ecodrive/_bulk_docs -H "Content-Type: application/json" -d @sample_data.json
+curl.exe -I http://localhost/
+curl.exe http://localhost:5984/ecodrive
