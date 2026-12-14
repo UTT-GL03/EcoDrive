@@ -73,8 +73,21 @@ Le financement par le biais d'abonnement est assez fructueux comparé à des mé
 
 Puisque les services analysés proposent des modèles économiques de type freemium, c'est également celui que nous avons choisi d'adopter, en investissant dans l'achat d'architectures réseaux et de stockage à perte initialement, mais en espérant savoir fidéliser des utilisateurs et batîr une communaté récurrente qui pourra financer le service sur le long terme.
 
-## Maquettage de l'interface et échantillonage des données
+## Maquettage de l'interface et échantillon de données
 Déterminer des maquettes, et objets métier à partir de services similaires et très simple, car le principe est très reconnu, et repose sur les arborescences de fichier, qui est également simple à mettre en place.
+
+![Maquette des types de page](./docs/maquette.png)
+__Fig.1__: Maquette de l'interface du prototype.
+
+Les ressources Web possédant une représentation sur notre application sont des types suivants:
+
+Les dossiers, avec une HTTP-URI du type `/folder/Folder_3`
+Les fichiers avec une HTTP-URI du type `/file/Folder_3/Richmond_Tomiatech`
+
+La racine est représentée par un `/`, comme sur Linux (home).
+
+Pour des raisons de respect des droits d'auteurs, nous utilisons des données générées (avec [`dummy-json`](https://dummyjson.com)).
+Bien que fictives, ces données correspondent à la structure des services concurrents : les articles comportent un titre possiblement long, un auteur et une rubrique (voir [modèle de données](https://github.com/UTT-GL03/EcoDrive/blob/main/sampledata3_files.hbs)).
 
 ## Limitation du nombre d'éléments affichés
 
