@@ -89,6 +89,17 @@ La racine est représentée par un `/`, comme sur Linux (home).
 Pour des raisons de respect des droits d'auteurs, nous utilisons des données générées (avec [`dummy-json`](https://dummyjson.com)).
 Bien que fictives, ces données correspondent à la structure des services concurrents : les articles comportent un titre possiblement long, un auteur et une rubrique (voir [modèle de données](https://github.com/UTT-GL03/EcoDrive/blob/main/sampledata3_files.hbs)).
 
+## Implémentation du scénario prioritaire
+
+### Étape de prototypage : Données chargées de manière statique
+
+Pour cette première version du prototype (`v1.0.0`) :
+
+- l'échantillon de données est encore chargé dans le code de manière statique,
+- les fonctionnalités implémentées ne sont que celles nécessaires pour suivre le scénario prioritaire ("Consulter le drive").
+
+Ce scénario nécessite de pouvoir naviguer entre deux types de page : la racine de l'utilisateur, les sous-dossiers et d'accéder à un fichier.
+
 ## Limitation du nombre d'éléments affichés
 
 Les dossiers contenant beaucoup de fichiers surchargent le serveur, en le forçant à effectuer des requêtes couteuses. Ce qui empire la situation, est que rentabiliser cette requête dépend d'à quel point l'utilisateur retourne dans le dossier chargé, afin de mettre à profit le cache construit suite à la requête et à l'affichage de la page web.
