@@ -76,6 +76,23 @@ Puisque les services analysés proposent des modèles économiques de type freem
 ## Maquettage de l'interface et échantillonage des données
 Déterminer des maquettes, et objets métier à partir de services similaires et très simple, car le principe est très reconnu, et repose sur les arborescences de fichier, qui est également simple à mettre en place.
 
+## Limitation du nombre d'éléments affichés
+
+Les dossiers contenant beaucoup de fichiers surchargent le serveur, en le forçant à effectuer des requêtes couteuses. Ce qui empire la situation, est que rentabiliser cette requête dépend d'à quel point l'utilisateur retourne dans le dossier chargé, afin de mettre à profit le cache construit suite à la requête et à l'affichage de la page web.
+
+La pagination est ainsi une bonne alternative et solution à ce problème, qui permet à l'utilisateur de trouver le fichier qu'il recherche en limitant au maximum les coûts de requête, mais également à l'encourager à filtrer ses dossiers et à les trier. 
+
+![More](./docs/pagination.png)
+__Fig.4__: Chargement progressif (à la demande) des éléments du Drive (copie d'écran).
+
+|                 | cpu (Wh)   | mem (Wh)   | disk (Wh) | network (Wh)       | screen (Wh) | total (Wh)   |
+| --------------- | ---------- | ---------- | --------- | ------------------ | ----------- | ------------ | 
+| Navigateur      | 0,00096    | 0,000047   |   0,0     | 0,0020             |    0,067    | 0,070        |
+| Serveur Web     | 0,0000056  | 0,0000031  | 0,0       | 0,0020             | 0,0         | 0,0020       |
+| Base de données | 0,00012    | 0,000052   | 0,0       | 0,000012           | 0,0         | 0,0013       |
+
+
+
 Les ressources web de notre application seront : 
 * Le dossier racine de l'utilisateur avec une HTTP-URI : `/` (Repreésentations différentes selon si des messages exceptionnels sont affichés).
 * La visualisation d'un dossier  `/{idDossier}` (Représentation unique).
